@@ -1,0 +1,110 @@
+{
+ "title": "Install Python and run your first program",
+ "video": "",
+ "intro": "<p>Five short programs and two questions. If Python is not installed yet, that is fine: everything except the last part runs right here.</p>",
+ "next": "In lesson 2 you take print() apart: several values at once, numbers, and notes that Python ignores.",
+ "items": [
+  {
+   "type": "code",
+   "title": "Say hello",
+   "file": "hello.py",
+   "task": "<p>Make Python print exactly this:</p><p><code>Hello, physics!</code></p>",
+   "start": "print(\"Hello\")\n",
+   "hint": "<p>Only the text between the two quote marks has to change.</p>",
+   "answerCode": "print(\"Hello, physics!\")",
+   "check": "assert out.strip(), \"Nothing was printed. Your code needs print( ).\"\nassert out.strip() == \"Hello, physics!\", \"Close. Compare the capital letter, the comma and the exclamation mark.\"",
+   "done": "That is a complete Python program."
+  },
+  {
+   "type": "code",
+   "title": "Repair the quote",
+   "file": "quote.py",
+   "task": "<p>Run this first and read the message. Then repair the line so that it prints the sentence.</p>",
+   "start": "print(\"Gravity pulls everything down)\n",
+   "hint": "<p>Text needs a quote mark at both ends. Which one is missing?</p>",
+   "answerCode": "print(\"Gravity pulls everything down\")",
+   "check": "assert out.strip() == \"Gravity pulls everything down\", \"It runs. Now make the sentence match the original one.\"",
+   "done": "Repaired. You will see “unterminated string literal” again, and now you know what it wants."
+  },
+  {
+   "type": "code",
+   "title": "Find the wrong letter",
+   "file": "capital.py",
+   "task": "<p>One letter stops this program. Find it.</p>",
+   "start": "Print(\"Python cares about capital letters\")\n",
+   "hint": "<p>Read the last line of the message. Python even suggests the right name.</p>",
+   "answerCode": "print(\"Python cares about capital letters\")",
+   "check": "assert out.strip() == \"Python cares about capital letters\", \"It runs. Keep the sentence as it was.\"",
+   "done": "Yes. print and Print are two different names for Python."
+  },
+  {
+   "type": "code",
+   "title": "Drop the stone for longer",
+   "file": "stone.py",
+   "task": "<p>This is the program from the video. Change it so that the stone falls for 5 seconds.</p><p>Before you run it, guess: is it more or less than twice the 3 second answer?</p>",
+   "start": "g = 9.81\nt = 3\ns = 0.5 * g * t**2\nprint(\"The stone falls\", s, \"metres\")\n",
+   "hint": "<p>The time is in line 2.</p>",
+   "answerCode": "g = 9.81\nt = 5\ns = 0.5 * g * t**2\nprint(\"The stone falls\", s, \"metres\")\n",
+   "check": "assert ns.get(\"t\") == 5, \"The time is still not 5. Look at line 2.\"\nassert ns.get(\"g\") == 9.81, \"Keep g at 9.81 here. Only the time changes.\"\nassert \"122.6\" in out, \"The number is not right yet. Keep the formula in line 3 as it was.\"",
+   "done": "122.6 metres, almost three times as far as in 3 seconds. The time is squared."
+  },
+  {
+   "type": "code",
+   "title": "Take the stone to the Moon",
+   "file": "moon.py",
+   "task": "<p>On the Moon, g is 1.62 instead of 9.81. How far does the stone fall there in 3 seconds?</p>",
+   "start": "g = 9.81\nt = 3\ns = 0.5 * g * t**2\nprint(\"The stone falls\", s, \"metres\")\n",
+   "hint": "<p>One number in line 1.</p>",
+   "answerCode": "g = 1.62\nt = 3\ns = 0.5 * g * t**2\nprint(\"The stone falls\", s, \"metres\")\n",
+   "check": "assert ns.get(\"g\") == 1.62, \"Set g to 1.62 in line 1.\"\nassert ns.get(\"t\") == 3, \"Keep the time at 3 seconds.\"\nassert \"7.29\" in out, \"The number is not right yet. Keep the formula in line 3 as it was.\"",
+   "done": "7.29 metres. The same program works on another world. (Python shows a tiny extra 1 at the end. Lesson 5 explains it.)"
+  },
+  {
+   "type": "quiz",
+   "title": "Who runs the code?",
+   "task": "<p>You press the run button in VS Code. Which piece really carries out your instructions?</p>",
+   "choices": [
+    "VS Code",
+    "The Python extension",
+    "The Python interpreter"
+   ],
+   "answer": 2,
+   "why": [
+    "VS Code is the editor. You write in it, but it cannot run Python by itself.",
+    "The extension only connects VS Code to Python. It does not contain Python.",
+    ""
+   ],
+   "done": "Right. That is why you install Python separately."
+  },
+  {
+   "type": "quiz",
+   "title": "Which line matters?",
+   "task": "<p>Python stops and shows you a long message. Which line do you read first?</p>",
+   "choices": [
+    "The first line",
+    "The last line",
+    "All of it, from the top"
+   ],
+   "answer": 1,
+   "why": [
+    "The first line only says that something went wrong.",
+    "",
+    "You can, but the reason is at the end. Start there."
+   ],
+   "done": "Right. The last line names the problem."
+  },
+  {
+   "type": "steps",
+   "title": "Now on your own computer",
+   "task": "<p>Tick these off as you go. They stay ticked when you come back.</p>",
+   "steps": [
+    "Python is installed from <a href='https://www.python.org/downloads/'>python.org/downloads</a>",
+    "In a terminal, <code>python</code> (Windows) or <code>python3</code> (Mac) shows <code>&gt;&gt;&gt;</code>. Type <code>exit()</code> to leave",
+    "VS Code is installed from <a href='https://code.visualstudio.com/download'>code.visualstudio.com</a>",
+    "The Python extension by Microsoft is installed in VS Code",
+    "I have a folder for this course and opened it with File, Open Folder",
+    "I saved the stone program as <code>stone.py</code>, ran it, and got 44.145 metres"
+   ]
+  }
+ ]
+}
