@@ -1,0 +1,133 @@
+{
+ "title": "Variables",
+ "video": "y-zeDpJeU5k",
+ "live": "2026-12-28T18:00:00+05:30",
+ "intro": "<p>Seven short programs and two questions about names and the values behind them.</p>",
+ "next": "In lesson 4 you ask Python what kind of value a name holds.",
+ "items": [
+  {
+   "type": "code",
+   "title": "One number, one place",
+   "file": "table.py",
+   "task": "<p>9.81 appears three times. Give it the name <code>g</code> in a new first line, and use the name in the three formulas. The table should stay the same.</p>",
+   "start": "print(1, 0.5 * 9.81 * 1**2, sep=\"\\t\")\nprint(2, 0.5 * 9.81 * 2**2, sep=\"\\t\")\nprint(3, 0.5 * 9.81 * 3**2, sep=\"\\t\")\n",
+   "hint": "<p>The first line is <code>g = 9.81</code>. Then replace each 9.81 below it.</p>",
+   "answerCode": "g = 9.81\nprint(1, 0.5 * g * 1**2, sep=\"\\t\")\nprint(2, 0.5 * g * 2**2, sep=\"\\t\")\nprint(3, 0.5 * g * 3**2, sep=\"\\t\")\n",
+   "check": "assert \"g\" in ns, \"There is no name g yet. Start with g = 9.81\"\nassert src.count(\"9.81\") == 1, \"9.81 should appear only once now, in the first line.\"\nassert \"4.905\" in out and \"19.62\" in out and \"44.145\" in out, \"The table changed. It should still show 4.905, 19.62 and 44.145.\"",
+   "done": "Now try g = 1.62 for the Moon. One change, three new numbers."
+  },
+  {
+   "type": "code",
+   "title": "Work it out again",
+   "file": "moon_speed.py",
+   "task": "<p>This prints the speed on Earth, although g is already the Moon's. Add one line so that it prints <code>4.86</code>. Don't change the other lines.</p>",
+   "start": "g = 9.81\nv = g * 3\ng = 1.62\nprint(v)\n",
+   "hint": "<p>v is worked out only when Python meets <code>v = ...</code>. Where does it have to happen again?</p>",
+   "answerCode": "g = 9.81\nv = g * 3\ng = 1.62\nv = g * 3\nprint(v)",
+   "check": "assert \"9.81\" in src and \"1.62\" in src, \"Keep all the lines that were there.\"\nassert out.strip() == \"4.86\", \"Still not 4.86. v has to be worked out after g changes, and before the print.\"\nassert src.count(\"g * 3\") >= 2 or src.count(\"g*3\") >= 1, \"Right number, but let Python work it out from g.\"",
+   "done": "v holds a number. It only changes when you work it out again."
+  },
+  {
+   "type": "code",
+   "title": "A name that starts wrong",
+   "file": "second.py",
+   "task": "<p>Run it and read the message. Then repair the name, in both lines, so that it prints <code>29.43</code>.</p>",
+   "start": "2nd_speed = 29.43\nprint(2nd_speed)\n",
+   "hint": "<p>A name can contain digits, but it can't start with one.</p>",
+   "answerCode": "speed_2 = 29.43\nprint(speed_2)",
+   "check": "assert out.strip() == \"29.43\", \"It runs. Now print the value, 29.43.\"\nassert \"=\" in src, \"Keep the variable, and only change its name.\"",
+   "done": "Digits are fine, just not at the start."
+  },
+  {
+   "type": "code",
+   "title": "Two names that look alike",
+   "file": "capital.py",
+   "task": "<p>Python says it doesn't know this name. Repair it so that it prints <code>29.43</code>.</p>",
+   "start": "Speed = 29.43\nprint(speed)\n",
+   "hint": "<p>Compare the first letter in both lines.</p>",
+   "answerCode": "speed = 29.43\nprint(speed)",
+   "check": "assert out.strip() == \"29.43\", \"It runs. Now print the value, 29.43.\"\nassert \"=\" in src, \"Keep the variable.\"",
+   "done": "Capital letters count. Most people use small letters for variables."
+  },
+  {
+   "type": "code",
+   "title": "One second later",
+   "file": "clock.py",
+   "task": "<p>The clock shows 3. Make it one second later with <code>t</code> on both sides of the equals sign, so that it prints <code>4</code>. Leave the first line alone.</p>",
+   "start": "t = 3\n\nprint(t)\n",
+   "hint": "<p>Take the old t, add one, and call the result t again.</p>",
+   "answerCode": "t = 3\nt = t + 1\nprint(t)",
+   "check": "assert \"t = 3\" in src, \"Leave t = 3 in the first line.\"\nassert ns.get(\"t\") == 4, \"t is not 4 yet. Put a new line between the two lines.\"\nassert out.strip() == \"4\", \"t is right. Now print it.\"",
+   "done": "The right side uses the old t, then the name moves to the new value."
+  },
+  {
+   "type": "code",
+   "title": "Swap two values",
+   "file": "swap.py",
+   "task": "<p>The two values are in the wrong place. Swap them with one line, so that it prints <code>g = 9.81 t = 3</code>. Don't change the first line.</p>",
+   "start": "g, t = 3, 9.81\n\nprint(\"g =\", g, \"t =\", t)\n",
+   "hint": "<p>Two names on the left, the same two names on the right, in the other order.</p>",
+   "answerCode": "g, t = 3, 9.81\ng, t = t, g\nprint(\"g =\", g, \"t =\", t)",
+   "check": "assert \"3, 9.81\" in src, \"Leave the first line as it was, and swap below it.\"\nassert ns.get(\"g\") == 9.81 and ns.get(\"t\") == 3, \"Not swapped yet.\"\nassert out.strip() == \"g = 9.81 t = 3\", \"Swapped. Keep the print line as it was, after the swap.\"",
+   "done": "Python works out the whole right side first, so nothing gets lost."
+  },
+  {
+   "type": "code",
+   "title": "Challenge: faster than sound",
+   "file": "sound.py",
+   "task": "<p>Sound travels 343 metres in one second. A stone falls without air. Change only <code>t</code>, and find the first full second at which the stone is faster than sound.</p>",
+   "start": "g = 9.81     # m/s²\nt = 3        # seconds\ns = 0.5 * g * t**2\nv = g * t\nprint(\"distance\", s, \"m\")\nprint(\"speed\", v, \"m/s\")\n",
+   "hint": "<p>Try a few values. If the speed is above 343, try one second less.</p>",
+   "answerCode": "g = 9.81     # m/s²\nt = 35       # seconds\ns = 0.5 * g * t**2\nv = g * t\nprint(\"distance\", s, \"m\")\nprint(\"speed\", v, \"m/s\")\n",
+   "check": "assert ns.get(\"g\") == 9.81, \"Keep g = 9.81. Only t should change.\"\nassert \"speed\" in out, \"Keep the print lines, so you can see the speed.\"\nassert ns.get(\"v\", 0) > 343, \"Not faster than sound yet: the speed is below 343 m/s.\"\nassert ns.get(\"t\") == 35, \"Faster than sound, yes. But is it the first full second?\"",
+   "done": "35 seconds, and about 6 kilometres. In real air, an ordinary stone never gets that fast."
+  },
+  {
+   "type": "quiz",
+   "title": "Does b follow a?",
+   "task": "<p>What does this print?</p><pre>a = 5\nb = a\na = 7\nprint(b)</pre>",
+   "choices": [
+    "5",
+    "7",
+    "a"
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "b got its value in line two, when a was still 5. Nothing changed b after that.",
+    "Without quote marks, Python uses the value behind the name."
+   ],
+   "done": "Right. b was set in line two, and nobody changed it."
+  },
+  {
+   "type": "quiz",
+   "title": "Which name works?",
+   "task": "<p>Which of these can you use as a name?</p>",
+   "choices": [
+    "fall time",
+    "fall_time",
+    "3rd_time",
+    "lambda"
+   ],
+   "answer": 1,
+   "why": [
+    "A name can't contain a space.",
+    "",
+    "A name can't start with a digit.",
+    "This word belongs to Python. Lesson 31 shows what it does."
+   ],
+   "done": "Right. An underscore joins the words."
+  },
+  {
+   "type": "steps",
+   "title": "Now on your own computer",
+   "task": "<p>Tick these off as you go.</p>",
+   "steps": [
+    "I made a new file <code>stone.py</code> in my course folder and typed in the falling stone with names",
+    "I ran it and saw 44.145 and 29.43",
+    "I changed only <code>t</code>, ran it again, and both answers changed",
+    "I gave one variable a better name, everywhere it is used"
+   ]
+  }
+ ]
+}
