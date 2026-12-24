@@ -1,0 +1,214 @@
+{
+ "ready": 1,
+ "parts": [
+  {
+   "title": "Setup and first steps",
+   "lessons": [
+    "Install Python and VS Code, and run your first program",
+    "print() and comments",
+    "Variables",
+    "Data types",
+    "Numbers and casting",
+    "User input: a small calculator"
+   ]
+  },
+  {
+   "title": "Strings, booleans and operators",
+   "lessons": [
+    "Strings: indexing and slicing",
+    "String methods",
+    "f-strings: formatting numbers and text",
+    "Arithmetic and assignment operators",
+    "Booleans and comparisons",
+    "Bits: bitwise operators, bytes and bytearray"
+   ]
+  },
+  {
+   "title": "Lists, tuples, sets and dictionaries",
+   "lessons": [
+    "Lists: access and change items",
+    "Lists: add, remove and join",
+    "Lists: sort and copy",
+    "Tuples and unpacking",
+    "Sets and frozensets",
+    "Set operations: union, intersection, difference",
+    "Dictionaries: access, add and change",
+    "Dictionaries: loop, copy and nest"
+   ]
+  },
+  {
+   "title": "Decisions and loops",
+   "lessons": [
+    "if, elif, else",
+    "Nested if, pass and the one-line if",
+    "match: many choices, clean code",
+    "while loops, break and continue",
+    "for loops and range()",
+    "Looping over lists, and list comprehensions",
+    "Project: process a table of measurements"
+   ]
+  },
+  {
+   "title": "Functions",
+   "lessons": [
+    "Functions and return values",
+    "Arguments, defaults, *args and **kwargs",
+    "Scope: local and global variables",
+    "lambda, map, filter and sorted",
+    "Recursion",
+    "Iterators and generators",
+    "Decorators"
+   ]
+  },
+  {
+   "title": "Modules, errors and files",
+   "lessons": [
+    "Modules and import",
+    "pip and virtual environments",
+    "The math module",
+    "Dates and times",
+    "Arrays: list or array?",
+    "try and except: handle errors",
+    "Read files",
+    "Write, create and delete files",
+    "JSON: save and load data",
+    "Regular expressions",
+    "Unit tests: check your own code",
+    "Project: a lab notebook that saves itself"
+   ]
+  },
+  {
+   "title": "Classes and objects",
+   "lessons": [
+    "Classes, objects and __init__",
+    "self, properties and methods",
+    "Magic methods: __str__, __repr__, __eq__, __len__",
+    "Magic methods: build your own vector",
+    "Inheritance and polymorphism",
+    "Encapsulation and inner classes",
+    "Project: a solar system in objects"
+   ]
+  },
+  {
+   "title": "NumPy",
+   "lessons": [
+    "NumPy arrays: why not lists?",
+    "Indexing and slicing arrays",
+    "Shape and reshape",
+    "Join, split, search, sort and filter",
+    "ufuncs: arithmetic, rounding and logs",
+    "Sums, products, differences, trigonometry",
+    "LCM, GCD and set operations",
+    "Random numbers in NumPy",
+    "Normal, binomial and Poisson distributions",
+    "Exponential, chi-square and five more distributions"
+   ]
+  },
+  {
+   "title": "Pandas",
+   "lessons": [
+    "Series and DataFrames",
+    "Read CSV and JSON files",
+    "Look at your data first",
+    "Clean data: empty cells and wrong formats",
+    "Clean data: wrong values and duplicates",
+    "Correlations and plotting",
+    "Project: a messy data set, start to finish"
+   ]
+  },
+  {
+   "title": "Matplotlib",
+   "lessons": [
+    "Your first plots",
+    "Markers, lines, labels and grid",
+    "Subplots and scatter plots",
+    "Bars, histograms and pie charts"
+   ]
+  },
+  {
+   "title": "SciPy",
+   "lessons": [
+    "SciPy and its physical constants",
+    "Optimizers: roots and minima",
+    "Sparse matrices and graphs",
+    "Spatial data and interpolation",
+    "Significance tests"
+   ]
+  },
+  {
+   "title": "Machine learning",
+   "lessons": [
+    "Mean, median, mode and standard deviation",
+    "Percentiles and data distributions",
+    "Linear regression",
+    "Polynomial regression",
+    "Multiple regression and scaling",
+    "Train/test split",
+    "Logistic regression",
+    "Confusion matrix and the ROC curve",
+    "Categorical data",
+    "Decision trees",
+    "Bagging: many trees are better than one",
+    "K-nearest neighbours",
+    "Cross validation and grid search",
+    "K-means clustering",
+    "Hierarchical clustering",
+    "Project: a complete machine learning study"
+   ]
+  },
+  {
+   "title": "Data structures and algorithms",
+   "lessons": [
+    "Lists, stacks and queues",
+    "Linked lists",
+    "Hash tables",
+    "Trees and binary trees",
+    "Binary search trees and AVL trees",
+    "Graphs",
+    "Linear and binary search",
+    "Bubble, selection and insertion sort",
+    "Quick sort and merge sort",
+    "Counting sort and radix sort"
+   ]
+  },
+  {
+   "title": "Databases",
+   "lessons": [
+    "SQLite: create, insert and select",
+    "SQLite: update, delete and save to a file",
+    "MySQL: connect and create tables",
+    "MySQL: select, where, order by and limit",
+    "MySQL: update, delete and join",
+    "MongoDB: collections and insert",
+    "MongoDB: find, query, sort and limit",
+    "MongoDB: update and delete"
+   ]
+  },
+  {
+   "title": "Turtle graphics",
+   "lessons": [
+    "Move, turn and draw",
+    "Colours, shapes, fill and text",
+    "Events, animation and projects"
+   ]
+  },
+  {
+   "title": "Desktop apps with Tkinter",
+   "lessons": [
+    "Labels, buttons and entry boxes",
+    "Layout and events",
+    "Message boxes, lists, text and menus",
+    "Canvas and timers: animate a pendulum",
+    "Project: a to-do list app"
+   ]
+  },
+  {
+   "title": "Web apps and browser automation",
+   "lessons": [
+    "Django: your first site",
+    "Django: a page that reads a database",
+    "Playwright: test a web page"
+   ]
+  }
+ ]
+}
