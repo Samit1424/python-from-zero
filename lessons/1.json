@@ -1,6 +1,7 @@
 {
  "title": "Install Python and run your first program",
- "video": "",
+ "video": "mMKh7bvO0Nk",
+ "live": "2026-12-27T18:00:00+05:30",
  "intro": "<p>Five short programs and two questions. If Python is not installed yet, that is fine: everything except the last part runs right here.</p>",
  "next": "In lesson 2 you take print() apart: several values at once, numbers, and notes that Python ignores.",
  "items": [
