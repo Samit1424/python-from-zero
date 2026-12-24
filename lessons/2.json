@@ -1,0 +1,131 @@
+{
+ "title": "print() and comments",
+ "video": "QBxLSSJXMZw",
+ "live": "2026-12-26T18:00:00+05:30",
+ "intro": "<p>Seven short programs and two questions about text, numbers, gaps and notes.</p>",
+ "next": "In lesson 3 you give a number a name. Change it once, and it changes everywhere.",
+ "items": [
+  {
+   "type": "code",
+   "title": "Let Python calculate",
+   "file": "number.py",
+   "task": "<p>This prints the calculation instead of the answer. Change it so that Python prints <code>29.43</code>.</p>",
+   "start": "print(\"9.81 * 3\")\n",
+   "hint": "<p>With quote marks it is text. What happens without them?</p>",
+   "answerCode": "print(9.81 * 3)",
+   "check": "assert \"*\" not in out, \"Python still prints the text. Something tells it not to calculate.\"\nassert out.strip() == \"29.43\", \"Python calculates now, but the answer should be 29.43. Keep 9.81 * 3.\"\nassert \"*\" in src, \"That is the right number, but let Python calculate it: keep 9.81 * 3 in the code.\"",
+   "done": "Without quote marks it is a number, and Python calculates."
+  },
+  {
+   "type": "code",
+   "title": "Find the missing commas",
+   "file": "commas.py",
+   "task": "<p>Run it, read the last line of the message, and repair it. It should print:</p><p><code>v = 29.43 m/s</code></p>",
+   "start": "print(\"v =\" 29.43 \"m/s\")\n",
+   "hint": "<p>Three things go into print. Each one is separated from the next by a comma.</p>",
+   "answerCode": "print(\"v =\", 29.43, \"m/s\")",
+   "check": "assert out.strip() == \"v = 29.43 m/s\", \"It runs. Now compare your line with v = 29.43 m/s, spaces included.\"",
+   "done": "And you did not have to type the spaces: print adds them."
+  },
+  {
+   "type": "code",
+   "title": "Write the date",
+   "file": "date.py",
+   "task": "<p>Make this print <code>2026-12-29</code>. Keep the three numbers separate, and use <code>sep</code>.</p>",
+   "start": "print(2026, 12, 29)\n",
+   "hint": "<p>sep goes last inside the brackets, after a comma: <code>sep=\"...\"</code></p>",
+   "answerCode": "print(2026, 12, 29, sep=\"-\")",
+   "check": "assert out.strip() == \"2026-12-29\", \"Not yet. The three numbers need a - between them, and no spaces.\"\nassert \"sep\" in src, \"That prints the right thing. Now do it with sep.\"",
+   "done": "sep replaces the space between the parts."
+  },
+  {
+   "type": "code",
+   "title": "Stay on the same line",
+   "file": "landed.py",
+   "task": "<p>These two lines print on two lines. Keep both print commands, but make the output <code>Falling...landed</code></p>",
+   "start": "print(\"Falling\")\nprint(\"landed\")\n",
+   "hint": "<p>Use <code>end</code> in the first print. It replaces the new line.</p>",
+   "answerCode": "print(\"Falling\", end=\"...\")\nprint(\"landed\")",
+   "check": "assert src.count(\"print\") >= 2, \"Keep both print commands.\"\nassert out.strip() == \"Falling...landed\", \"Not yet. The first print should end with three dots instead of a new line.\"",
+   "done": "end decides what comes after the last part."
+  },
+  {
+   "type": "code",
+   "title": "An apostrophe in the text",
+   "file": "falling.py",
+   "task": "<p>Python thinks this text ends too early. Repair it so that it prints <code>It's falling</code></p>",
+   "start": "print('It's falling')\n",
+   "hint": "<p>There are two kinds of quote marks. Use the other kind on the outside.</p>",
+   "answerCode": "print(\"It's falling\")",
+   "check": "assert out.strip() == \"It's falling\", \"It runs. The text should be: It's falling\"",
+   "done": "Double quotes outside, and the apostrophe inside is just a letter."
+  },
+  {
+   "type": "code",
+   "title": "Switch a line off",
+   "file": "planet.py",
+   "task": "<p>This program uses the Moon's gravity, because the second line replaces the first. Go back to Earth <strong>without deleting anything</strong>.</p>",
+   "start": "g = 9.81\ng = 1.62\nprint(\"v =\", g * 3, \"m/s\")\n",
+   "hint": "<p>What does Python do with a line that starts with #?</p>",
+   "answerCode": "g = 9.81\n# g = 1.62\nprint(\"v =\", g * 3, \"m/s\")",
+   "check": "assert \"1.62\" in src, \"Do not delete the Moon line. Switch it off, so that you can use it again.\"\nassert ns.get(\"g\") == 9.81, \"Python still uses the Moon line. Put a # in front of it.\"\nassert \"29.43\" in out, \"Keep the print line as it was.\"",
+   "done": "Now you can go back to the Moon by removing one character."
+  },
+  {
+   "type": "code",
+   "title": "Challenge: a table for the Moon",
+   "file": "moon_table.py",
+   "task": "<p>This is the table from the video, for Earth. Turn it into a table for the Moon, where g is 1.62.</p><p>On Earth the stone falls 4.905 metres in the first second. After how many full seconds has it fallen further than that on the Moon?</p>",
+   "start": "print(\"t (s)\", \"s (m)\", sep=\"\\t\")\nprint(1, 0.5 * 9.81 * 1**2, sep=\"\\t\")\nprint(2, 0.5 * 9.81 * 2**2, sep=\"\\t\")\nprint(3, 0.5 * 9.81 * 3**2, sep=\"\\t\")\n",
+   "hint": "<p>g appears in three lines. Change it in all of them.</p>",
+   "answerCode": "print(\"t (s)\", \"s (m)\", sep=\"\\t\")\nprint(1, 0.5 * 1.62 * 1**2, sep=\"\\t\")\nprint(2, 0.5 * 1.62 * 2**2, sep=\"\\t\")\nprint(3, 0.5 * 1.62 * 3**2, sep=\"\\t\")\n",
+   "check": "assert \"9.81\" not in src, \"At least one line still uses 9.81.\"\nassert \"0.81\" in out and \"3.24\" in out and \"7.29\" in out, \"The numbers are not right yet. Only g should change.\"\nassert len(out.strip().splitlines()) == 4, \"The table should have a heading and three lines.\"",
+   "done": "After 3 seconds: 7.29 metres. You had to change the same number three times. Lesson 3 fixes that."
+  },
+  {
+   "type": "quiz",
+   "title": "Text times three",
+   "task": "<p>What does <code>print(\"2\" * 3)</code> print?</p>",
+   "choices": [
+    "6",
+    "222",
+    "An error"
+   ],
+   "answer": 1,
+   "why": [
+    "That would be 2 * 3 without the quote marks. Here the 2 is text.",
+    "",
+    "Python allows it: text times a whole number repeats the text."
+   ],
+   "done": "Right. It is text, so Python repeats it."
+  },
+  {
+   "type": "quiz",
+   "title": "Which comment helps?",
+   "task": "<p>The line is <code>s = 0.5 * 9.81 * 3**2</code>. Which comment is the most useful one?</p>",
+   "choices": [
+    "# calculate s",
+    "# distance in metres after 3 s, no air",
+    "# 0.5 times 9.81 times 3 squared"
+   ],
+   "answer": 1,
+   "why": [
+    "Everyone can see that it calculates s. What is s?",
+    "",
+    "That repeats the code. It does not say what the numbers mean."
+   ],
+   "done": "Right. It tells you the meaning, the unit and what was left out."
+  },
+  {
+   "type": "steps",
+   "title": "Now on your own computer",
+   "task": "<p>Tick these off as you go.</p>",
+   "steps": [
+    "I made a new file <code>table.py</code> in my course folder and typed in the table from the video",
+    "I ran it and saw 4.905, 19.62 and 44.145",
+    "I wrote a comment that says the numbers ignore air",
+    "I switched a line off and on again with <code>Ctrl + /</code> (Mac: <code>Cmd + /</code>)"
+   ]
+  }
+ ]
+}
