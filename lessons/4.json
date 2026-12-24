@@ -1,0 +1,131 @@
+{
+ "title": "Data types",
+ "video": "0CBaMylxglw",
+ "live": "2026-12-30T18:00:00+05:30",
+ "intro": "<p>Seven short programs and two questions about whole numbers, decimal numbers, text and yes-or-no answers.</p>",
+ "next": "In lesson 5 you turn text into numbers, and find out why 0.1 + 0.2 is not 0.3.",
+ "items": [
+  {
+   "type": "code",
+   "title": "Ask for the type",
+   "file": "ask.py",
+   "task": "<p>This prints the value of g. Make it print the <strong>type</strong> of g instead.</p>",
+   "start": "g = 9.81\nprint(g)\n",
+   "hint": "<p>Put <code>type( )</code> around the name, inside the print.</p>",
+   "answerCode": "g = 9.81\nprint(type(g))",
+   "check": "assert \"float\" in out, \"Not the type yet. Use type(g) inside the print.\"\nassert \"type\" in src, \"Let Python tell you the type.\"\nassert ns.get(\"g\") == 9.81, \"Leave g as it was.\"",
+   "done": "float: a number with a decimal point."
+  },
+  {
+   "type": "code",
+   "title": "Same value, other type",
+   "file": "same_value.py",
+   "task": "<p>t is an int. Change the first line so that the value is still three, but Python says <code>float</code>.</p>",
+   "start": "t = 3\nprint(type(t))\n",
+   "hint": "<p>How do you write three with a decimal point?</p>",
+   "answerCode": "t = 3.0\nprint(type(t))",
+   "check": "assert ns.get(\"t\") == 3, \"The value should still be three.\"\nassert type(ns[\"t\"]) is float, \"t is still an int. Write it with a decimal point.\"\nassert \"float\" in out, \"Keep the print line.\"",
+   "done": "3 == 3.0 is True, but the types are different."
+  },
+  {
+   "type": "code",
+   "title": "A whole number, please",
+   "file": "whole.py",
+   "task": "<p>6 / 3 gives a float. Change one thing, so that Python prints <code>&lt;class 'int'&gt;</code>. Keep the 6 and the 3.</p>",
+   "start": "print(type(6 / 3))\n",
+   "hint": "<p>There is a second kind of division, with two slashes.</p>",
+   "answerCode": "print(type(6 // 3))",
+   "check": "assert \"6\" in src and \"3\" in src, \"Keep the 6 and the 3.\"\nassert \"int\" in out, \"Still a float. One slash always gives a float.\"",
+   "done": "Two whole numbers with // between them give a whole number."
+  },
+  {
+   "type": "code",
+   "title": "Half a line",
+   "file": "half_line.py",
+   "task": "<p>This should print ten dashes, half of twenty. Run it, read the message, and repair it. Keep the 20 and the 2.</p>",
+   "start": "print(\"-\" * (20 / 2))\n",
+   "hint": "<p>20 / 2 is 10.0. Python can only repeat text a whole number of times.</p>",
+   "answerCode": "print(\"-\" * (20 // 2))",
+   "check": "assert out.strip() == \"-\" * 10, \"It runs. There should be exactly ten dashes.\"\nassert \"20\" in src, \"Right number of dashes. Now let Python work it out from 20 and 2.\"",
+   "done": "The type decided whether this worked, not the value."
+  },
+  {
+   "type": "code",
+   "title": "Looks like a number",
+   "file": "bug.py",
+   "task": "<p>The speed after three seconds should be <code>29.43</code>, but the program stops. Find out why, and repair it.</p>",
+   "start": "t = \"3\"\nprint(9.81 * t)\n",
+   "hint": "<p>Add <code>print(type(t))</code> before the calculation. What do you see?</p>",
+   "answerCode": "t = 3\nprint(9.81 * t)",
+   "check": "assert \"29.43\" in out, \"It runs, but the speed should be 29.43.\"\nassert type(ns.get(\"t\")) in (int, float), \"t should be a number.\"",
+   "done": "t was text. When something looks right but fails, print the type."
+  },
+  {
+   "type": "code",
+   "title": "A question, not a text",
+   "file": "question.py",
+   "task": "<p>Is the stone faster than sound? This prints the question instead of the answer. Make Python answer it.</p>",
+   "start": "v = 29.43\nprint(\"v > 343\")\n",
+   "hint": "<p>With quote marks it is text. You know this one from lesson 2.</p>",
+   "answerCode": "v = 29.43\nprint(v > 343)",
+   "check": "assert \">\" in src, \"Keep the question v > 343, and let Python answer it.\"\nassert out.strip() == \"False\", \"Not the answer yet. Python should print False.\"",
+   "done": "The answer is a bool: True or False."
+  },
+  {
+   "type": "code",
+   "title": "Challenge: light from the Sun",
+   "file": "sunlight.py",
+   "task": "<p>Light from the Sun needs about 500 seconds to reach us. Work out the full minutes and the seconds that are left, so that it prints:</p><p><code>8 min 20 s</code></p><p>Let Python calculate both numbers from <code>seconds</code>.</p>",
+   "start": "seconds = 500\nminutes = seconds / 60\nleft = 0\nprint(minutes, \"min\", left, \"s\")\n",
+   "hint": "<p>For full minutes, use two slashes. The rest is what remains when you take away 60 for each full minute.</p>",
+   "answerCode": "seconds = 500\nminutes = seconds // 60\nleft = seconds - minutes * 60\nprint(minutes, \"min\", left, \"s\")",
+   "check": "assert ns.get(\"seconds\") == 500, \"Leave seconds at 500.\"\nassert ns.get(\"minutes\") == 8, \"The full minutes are not right yet. You want a whole number.\"\nassert ns.get(\"left\") == 20, \"The minutes are right. Now, how many seconds are left after them?\"\nassert out.strip() == \"8 min 20 s\", \"The numbers are right. The line should be: 8 min 20 s\"",
+   "done": "8 minutes and 20 seconds. You always see the Sun as it was more than eight minutes ago."
+  },
+  {
+   "type": "quiz",
+   "title": "Which type?",
+   "task": "<p>What is the type of <code>8 / 4</code>?</p>",
+   "choices": [
+    "int",
+    "float",
+    "str"
+   ],
+   "answer": 1,
+   "why": [
+    "The value is a whole number, but one slash always gives a float: 2.0.",
+    "",
+    "There are no quote marks, so it is a number."
+   ],
+   "done": "Right. The result is 2.0."
+  },
+  {
+   "type": "quiz",
+   "title": "And this one?",
+   "task": "<p>What is the type of <code>\"3.0\"</code>?</p>",
+   "choices": [
+    "float",
+    "int",
+    "str"
+   ],
+   "answer": 2,
+   "why": [
+    "Look at the quote marks.",
+    "Look at the quote marks.",
+    ""
+   ],
+   "done": "Right. Quote marks make it text, whatever is inside."
+  },
+  {
+   "type": "steps",
+   "title": "Now on your own computer",
+   "task": "<p>Tick these off as you go.</p>",
+   "steps": [
+    "I made a new file <code>my_types.py</code> (not <code>types.py</code>: Python has its own file with that name)",
+    "I printed the type of a whole number, a decimal number and a text",
+    "I compared <code>print(10 / 2)</code> with <code>print(10 // 2)</code>",
+    "I caused the error with the dashes on purpose, and read the last line of the message"
+   ]
+  }
+ ]
+}

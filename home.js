@@ -1,5 +1,7 @@
 const done = JSON.parse(localStorage.getItem("pfz-done") || "{}");
-fetch("lessons/index.json").then(r => r.json()).then(({ parts, ready }) => {
+fetch("lessons/index.json").then(r => r.json()).then(({ parts, live }) => {
+  const ready = live.filter(isOpen).length;
+  if (live[ready]) reloadAt(live[ready]);
   const total = parts.reduce((a, p) => a + p.lessons.length, 0);
   const ruler = document.getElementById("ruler"), main = document.getElementById("parts");
   for (let n = 1; n <= total; n++) {
@@ -22,7 +24,7 @@ fetch("lessons/index.json").then(r => r.json()).then(({ parts, ready }) => {
       const li = document.createElement("li"); li.value = ++n;
       if (done[n]) li.className = "done";
       if (n <= ready) { const a = document.createElement("a"); a.href = `lesson.html?n=${n}`; a.textContent = t; li.append(a); }
-      else li.textContent = t;
+      else li.textContent = live[n - 1] ? `${t} (opens ${opens(live[n - 1], { month: "long", day: "numeric" })})` : t;
       ol.append(li);
     }
     s.append(h, ol); main.append(s);

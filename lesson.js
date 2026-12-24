@@ -87,8 +87,14 @@ function stepsItem(x, i, sheet, work) {
 }
 fetch(`lessons/${n}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).then(L => {
   lesson = L; document.title = `${L.title}: practice | Python from Zero`;
+  if (!isOpen(L.live)) {
+    const day = opens(L.live, { month: "long", day: "numeric" }), time = opens(L.live, { hour: "numeric", minute: "2-digit" });
+    page.append(el("h1", "", L.title), el("p", "", `This lesson opens on ${day} at ${time} your time, together with its video.`),
+      el("p", "", 'Until then, practise with the lessons that are already out: <a href="index.html">see the lesson list</a>.'));
+    return reloadAt(L.live);
+  }
   const head = el("div", "intro", L.intro);
-  if (L.video && Date.now() >= Date.parse(L.live)) head.append(el("p", "", `<a href="https://www.youtube.com/watch?v=${L.video}">Watch the lesson on YouTube</a>`));
+  if (L.video) head.append(el("p", "", `<a href="https://www.youtube.com/watch?v=${L.video}">Watch the lesson on YouTube</a>`));
   page.append(el("h1", "", L.title), head);
   const solved = get("pfz-solved");
   L.items.forEach((x, i) => {
