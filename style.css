@@ -64,3 +64,5 @@ details pre{background:var(--code);padding:.7rem 1rem;border-radius:4px;overflow
 .steps label{display:flex;gap:.8rem;padding:.45rem 0;cursor:pointer}
 .steps input{width:1.25rem;height:1.25rem;margin-top:.2rem;accent-color:var(--teal);flex:none}
 @media(max-width:760px){.part,.sheet{grid-template-columns:minmax(0,1fr)}.part ol{columns:1}.ruler i:not(.ten):not(.done):nth-child(odd){display:none}}
+.keyboard{display:block;margin:.8rem 0 0}.keyboard span{display:block;margin-bottom:.3rem;font-weight:600}
+.keys{display:block;box-sizing:border-box;width:100%;border:2px solid var(--line);border-radius:4px;padding:.6rem 1rem;font:1.05rem/1.55 "Atkinson Hyperlegible Mono",Menlo,monospace;color:var(--ink);background:#fff;resize:vertical}
