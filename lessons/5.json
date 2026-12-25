@@ -1,0 +1,129 @@
+{
+ "title": "Numbers and casting",
+ "video": "YlKXNo1vWbU",
+ "live": "2027-01-01T18:00:00+05:30",
+ "intro": "<p>Seven short programs and two questions about turning text into numbers, rounding, and comparing decimal numbers.</p>",
+ "next": "In lesson 6 your program asks a question, and you build a small calculator.",
+ "items": [
+  {
+   "type": "code",
+   "title": "Text into a number",
+   "file": "cast.py",
+   "task": "<p>g is text, so this stops. Leave the first line as it is, and repair the second one. It should print <code>19.62</code>.</p>",
+   "start": "g = \"9.81\"\nprint(g * 2.0)\n",
+   "hint": "<p>Put <code>float( )</code> around g.</p>",
+   "answerCode": "g = \"9.81\"\nprint(float(g) * 2.0)",
+   "check": "assert ns.get(\"g\") == \"9.81\", \"Leave the first line as it was. Cast g in the second line.\"\nassert \"19.62\" in out, \"It runs, but the answer should be 19.62.\"",
+   "done": "float() turned the text into a number."
+  },
+  {
+   "type": "code",
+   "title": "One more planet",
+   "file": "planets.py",
+   "task": "<p>n is text. Add one to it, so that Python prints <code>9</code>, not <code>9.0</code> and not <code>81</code>.</p>",
+   "start": "n = \"8\"\nprint(n + \"1\")\n",
+   "hint": "<p>Use <code>int( )</code> around n. And the 1 should be a number, too.</p>",
+   "answerCode": "n = \"8\"\nprint(int(n) + 1)",
+   "check": "assert ns.get(\"n\") == \"8\", \"Leave n as text, and cast it in the second line.\"\nassert out.strip() != \"9.0\", \"Close. For a whole number, use int instead of float.\"\nassert out.strip() == \"9\", \"It should print 9.\"\nassert \"int\" in src, \"Let int do the work.\"",
+   "done": "int() gives you a whole number."
+  },
+  {
+   "type": "code",
+   "title": "Cut or round?",
+   "file": "round_it.py",
+   "task": "<p>The height is 19.62 metres. This prints 19, but the nearest whole number is 20. Change one word.</p>",
+   "start": "h = 19.62\nprint(int(h))\n",
+   "hint": "<p>int cuts everything after the point. Which function rounds?</p>",
+   "answerCode": "h = 19.62\nprint(round(h))",
+   "check": "assert ns.get(\"h\") == 19.62, \"Leave h at 19.62.\"\nassert out.strip() == \"20\", \"It should print 20.\"\nassert \"round\" in src, \"Let round do the work.\"",
+   "done": "int() cuts, round() rounds."
+  },
+  {
+   "type": "code",
+   "title": "Two steps",
+   "file": "two_steps.py",
+   "task": "<p>int can't read this text, because it has a decimal point. Repair it, so that it prints <code>9</code>. Leave the text as it is.</p>",
+   "start": "print(int(\"9.81\"))\n",
+   "hint": "<p>First <code>float</code>, then <code>int</code>.</p>",
+   "answerCode": "print(int(float(\"9.81\")))",
+   "check": "assert \"\\\"9.81\\\"\" in src or \"'9.81'\" in src, \"Leave the text 9.81 in its quote marks.\"\nassert out.strip() == \"9\", \"It should print 9.\"",
+   "done": "First to a decimal number, then to a whole one."
+  },
+  {
+   "type": "code",
+   "title": "Join text and a number",
+   "file": "join.py",
+   "task": "<p>This should print <code>v = 29.43</code>, but it stops. Keep the plus, and repair it.</p>",
+   "start": "v = 29.43\nprint(\"v = \" + v)\n",
+   "hint": "<p>A plus joins text with text. Which function turns a number into text?</p>",
+   "answerCode": "v = 29.43\nprint(\"v = \" + str(v))",
+   "check": "assert ns.get(\"v\") == 29.43, \"Leave v as a number.\"\nassert \"+\" in src, \"That works. Now do it with the plus.\"\nassert out.strip() == \"v = 29.43\", \"It should print: v = 29.43\"",
+   "done": "str() turned the number into text, and the plus joined them."
+  },
+  {
+   "type": "code",
+   "title": "Close enough",
+   "file": "close.py",
+   "task": "<p>x is almost 0.3, but this prints False. Change the last line, so that it asks whether x is <strong>close</strong> to 0.3.</p>",
+   "start": "x = 0.1 + 0.2\nprint(x == 0.3)\n",
+   "hint": "<p>Take the difference, <code>abs(x - 0.3)</code>, and ask if it is smaller than <code>0.000001</code>.</p>",
+   "answerCode": "x = 0.1 + 0.2\nprint(abs(x - 0.3) < 0.000001)",
+   "check": "assert ns.get(\"x\") == 0.1 + 0.2, \"Leave the first line as it was.\"\nassert \"abs\" in src or \"round\" in src or \"isclose\" in src, \"Use abs to get the size of the difference.\"\nassert out.strip() == \"True\", \"It should print True.\"",
+   "done": "With decimal numbers, ask if they are close, not if they are equal."
+  },
+  {
+   "type": "code",
+   "title": "Challenge: three readings",
+   "file": "average.py",
+   "task": "<p>You timed a falling stone three times, but the readings are text. Work out the average, rounded to two decimals, so that it prints:</p><p><code>0.46</code></p><p>Leave the first three lines as they are.</p>",
+   "start": "t1 = \"0.45\"\nt2 = \"0.47\"\nt3 = \"0.46\"\naverage = t1 + t2 + t3\nprint(average)\n",
+   "hint": "<p>Cast each one with <code>float( )</code>, add them, and divide by 3. Put the sum in brackets. Then use <code>round(average, 2)</code>.</p>",
+   "answerCode": "t1 = \"0.45\"\nt2 = \"0.47\"\nt3 = \"0.46\"\naverage = (float(t1) + float(t2) + float(t3)) / 3\nprint(round(average, 2))",
+   "check": "assert (ns.get(\"t1\"), ns.get(\"t2\"), ns.get(\"t3\")) == (\"0.45\", \"0.47\", \"0.46\"), \"Leave the first three lines as they were.\"\nassert \"float\" in src, \"The readings are text. Cast them with float first.\"\nassert \"0.4599\" not in out, \"The average is right. Now round it to two decimals.\"\nassert out.strip() == \"0.46\", \"Not yet. Add the three numbers in brackets, then divide by 3.\"",
+   "done": "Without round, Python prints 0.45999999999999996. Now you know why."
+  },
+  {
+   "type": "quiz",
+   "title": "Cut",
+   "task": "<p>What does <code>print(int(7.9))</code> print?</p>",
+   "choices": [
+    "8",
+    "7",
+    "7.0"
+   ],
+   "answer": 1,
+   "why": [
+    "int does not round. It cuts.",
+    "",
+    "int gives a whole number, without a decimal point."
+   ],
+   "done": "Right. int cuts off everything after the point."
+  },
+  {
+   "type": "quiz",
+   "title": "Exact or not?",
+   "task": "<p>What does <code>print(0.5 + 0.25 == 0.75)</code> print?</p>",
+   "choices": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "Halves and quarters fit exactly into zeros and ones."
+   ],
+   "done": "Right. A half and a quarter are stored exactly, one tenth is not."
+  },
+  {
+   "type": "steps",
+   "title": "Now on your own computer",
+   "task": "<p>Tick these off as you go.</p>",
+   "steps": [
+    "I made a new file <code>my_numbers.py</code> (not <code>numbers.py</code> or <code>random.py</code>: Python has its own files with those names)",
+    "I turned a text into a number with <code>float()</code>",
+    "I printed <code>0.1 + 0.2</code> and saw the 4 at the end",
+    "I rolled a dice with <code>random.randint(1, 6)</code> and ran it a few times"
+   ]
+  }
+ ]
+}
