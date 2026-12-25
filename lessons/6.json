@@ -1,0 +1,138 @@
+{
+ "title": "User input: a small calculator",
+ "video": "8KuDo0xoSnI",
+ "live": "2027-01-03T18:00:00+05:30",
+ "intro": "<p>Seven short programs and two questions about input(). Under each program there is a box for your answers. Type them there first, one on each line, and then run the program. Every program is also tested with other answers.</p>",
+ "next": "In lesson 7 you take a text apart, letter by letter, and turn it around.",
+ "items": [
+  {
+   "type": "code",
+   "title": "Ask for a name",
+   "file": "hello.py",
+   "input": "Maya",
+   "task": "<p>This program always greets Maya. Let it ask for the name with <code>input</code>, so that it greets everybody.</p>",
+   "start": "name = \"Maya\"\nprint(\"Hello\", name)\n",
+   "hint": "<p>Replace <code>\"Maya\"</code> with <code>input(\"Your name? \")</code>.</p>",
+   "answerCode": "name = input(\"Your name? \")\nprint(\"Hello\", name)",
+   "check": "assert \"input\" in src, \"Let the program ask for the name with input.\"\nassert \"Hello Leo\" in again(\"Leo\"), \"I typed Leo. It should print Hello Leo.\"",
+   "done": "It works for every name, and the code stays the same."
+  },
+  {
+   "type": "code",
+   "title": "Not 1010",
+   "file": "double.py",
+   "input": "10",
+   "task": "<p>Type 10, and this prints 1010. Repair it, so that it prints two times the number.</p>",
+   "start": "n = input(\"A number? \")\nprint(n * 2)\n",
+   "hint": "<p>The answer is text. Put <code>float( )</code> around the whole <code>input( )</code>.</p>",
+   "answerCode": "n = float(input(\"A number? \"))\nprint(n * 2)",
+   "check": "assert \"input\" in src, \"Keep the question.\"\nassert \"1010\" not in again(\"10\"), \"Still text. Turn the answer into a number first.\"\nassert again(\"10\").split()[-1] in (\"20\", \"20.0\") and again(\"7\").split()[-1] in (\"14\", \"14.0\"), \"It should print two times the number.\"",
+   "done": "First cast, then calculate."
+  },
+  {
+   "type": "code",
+   "title": "One more chair",
+   "file": "chairs.py",
+   "input": "8",
+   "task": "<p>For 8 people you want 9 chairs. This stops, because it adds 1 to a text. Repair it, so that it prints <code>9</code>, not <code>9.0</code>.</p>",
+   "start": "people = input(\"How many people? \")\nprint(people + 1)\n",
+   "hint": "<p>For whole numbers there is <code>int( )</code>.</p>",
+   "answerCode": "people = int(input(\"How many people? \"))\nprint(people + 1)",
+   "check": "assert \"input\" in src, \"Keep the question.\"\nassert again(\"8\").split()[-1] != \"9.0\", \"Close. For a whole number, use int instead of float.\"\nassert again(\"8\").split()[-1] == \"9\" and again(\"20\").split()[-1] == \"21\", \"It should print one more than the number of people.\"",
+   "done": "There is no half person, so int is right here."
+  },
+  {
+   "type": "code",
+   "title": "Find the bug",
+   "file": "add.py",
+   "input": "2\n3",
+   "task": "<p>Type 2 and 3, and this prints 23.0. Repair it, so that it prints <code>5.0</code>.</p>",
+   "start": "a = input(\"First? \")\nb = input(\"Second? \")\nprint(float(a + b))\n",
+   "hint": "<p>The plus joins two texts, and float comes too late. Cast each answer first.</p>",
+   "answerCode": "a = input(\"First? \")\nb = input(\"Second? \")\nprint(float(a) + float(b))",
+   "check": "assert src.count(\"input\") > 1, \"Keep both questions.\"\nassert again(\"2\", \"3\").split()[-1] != \"23.0\", \"The plus still joins two texts.\"\nassert again(\"2\", \"3\").split()[-1] in (\"5\", \"5.0\") and again(\"1.5\", \"4\").split()[-1] == \"5.5\", \"It should add the two numbers.\"",
+   "done": "Cast each answer, then add."
+  },
+  {
+   "type": "code",
+   "title": "A small calculator",
+   "file": "calculator.py",
+   "input": "12\n5",
+   "task": "<p>This only adds. Let the last line print four results: plus, minus, times, divided by. For 12 and 5:</p><p><code>17.0 7.0 60.0 2.4</code></p>",
+   "start": "a = float(input(\"First number? \"))\nb = float(input(\"Second number? \"))\nprint(a + b)\n",
+   "hint": "<p>Put a comma between the results: <code>print(a + b, a - b, ...)</code>. Times is <code>*</code>, divided by is <code>/</code>.</p>",
+   "answerCode": "a = float(input(\"First number? \"))\nb = float(input(\"Second number? \"))\nprint(a + b, a - b, a * b, a / b)",
+   "check": "assert src.count(\"input\") > 1, \"Keep both questions.\"\nassert again(\"12\", \"5\").split()[-4:] == [\"17.0\", \"7.0\", \"60.0\", \"2.4\"], \"For 12 and 5 it should print: 17.0 7.0 60.0 2.4\"\nassert again(\"9\", \"2\").split()[-4:] == [\"11.0\", \"7.0\", \"18.0\", \"4.5\"], \"It works for 12 and 5, but not for 9 and 2.\"",
+   "done": "Your own calculator. Try some other numbers."
+  },
+  {
+   "type": "code",
+   "title": "How fast?",
+   "file": "speed.py",
+   "input": "100\n9.58",
+   "task": "<p>This prints metres per second. Change it to kilometres per hour, rounded to one decimal. For 100 metres in 9.58 seconds it should print <code>37.6</code>.</p>",
+   "start": "d = float(input(\"Metres? \"))\nt = float(input(\"Seconds? \"))\nv = d / t\nprint(v)\n",
+   "hint": "<p>Metres per second times <code>3.6</code> gives kilometres per hour. Then use <code>round(v, 1)</code>.</p>",
+   "answerCode": "d = float(input(\"Metres? \"))\nt = float(input(\"Seconds? \"))\nv = d / t * 3.6\nprint(round(v, 1))",
+   "check": "assert src.count(\"input\") > 1, \"Keep both questions.\"\nassert \"37.57\" not in again(\"100\", \"9.58\"), \"The speed is right. Now round it to one decimal.\"\nassert \"37.6\" in again(\"100\", \"9.58\") and \"5.0\" in again(\"1000\", \"720\"), \"Not yet. Multiply by 3.6, then round to one decimal.\"",
+   "done": "Now type your own time for 100 metres."
+  },
+  {
+   "type": "code",
+   "title": "Challenge: how long is the trip?",
+   "file": "trip.py",
+   "input": "42\n50",
+   "task": "<p>Ask for a distance in kilometres, then for a speed in km/h. Print how many <strong>minutes</strong> the trip takes. For 42 km at 50 km/h:</p><p><code>50.4</code></p>",
+   "start": "# ask for the distance, then for the speed\n",
+   "hint": "<p>Distance divided by speed gives hours. One hour has 60 minutes.</p>",
+   "answerCode": "d = float(input(\"Kilometres? \"))\nv = float(input(\"km/h? \"))\nprint(round(d / v * 60, 1))",
+   "check": "assert src.count(\"input\") > 1, \"Your program should ask two questions.\"\nr = again(\"42\", \"50\").split()\nassert r and r[-1] != \"0.84\", \"That is in hours. How many minutes is it?\"\nassert \"50.4\" in \" \".join(r), \"For 42 km at 50 km/h it should print 50.4.\"\nassert \"15.0\" in again(\"15\", \"60\"), \"For 15 km at 60 km/h it should print 15.0.\"",
+   "done": "You wrote a program that asks, calculates and answers, all on your own."
+  },
+  {
+   "type": "quiz",
+   "title": "What do you get?",
+   "task": "<p>You type 7. What is in n after <code>n = input(\"A number? \")</code>?</p>",
+   "choices": [
+    "the number 7",
+    "the text \"7\"",
+    "the number 7.0"
+   ],
+   "answer": 1,
+   "why": [
+    "input does not look at what you type. It never makes a number.",
+    "",
+    "Only float would do that, and there is no float here."
+   ],
+   "done": "Right. input always gives you text."
+  },
+  {
+   "type": "quiz",
+   "title": "Plus",
+   "task": "<p>You type 5. What does <code>print(input(\"? \") + \"1\")</code> print after the question?</p>",
+   "choices": [
+    "51",
+    "6",
+    "an error"
+   ],
+   "answer": 0,
+   "why": [
+    "",
+    "Both sides are text, so plus does not add.",
+    "Text plus text is fine. Text plus a number would stop."
+   ],
+   "done": "Right. The plus puts the two texts side by side."
+  },
+  {
+   "type": "steps",
+   "title": "Now on your own computer",
+   "task": "<p>Tick these off as you go.</p>",
+   "steps": [
+    "I made a new file <code>speed.py</code>",
+    "I ran it, clicked in the terminal, and typed my answers there",
+    "I typed a wrong answer on purpose, and read the last line of the error",
+    "I worked out my own speed over 100 metres"
+   ]
+  }
+ ]
+}

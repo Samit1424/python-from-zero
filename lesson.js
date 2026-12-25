@@ -19,7 +19,7 @@ function boot() {
   worker.onerror = () => { status.textContent = "Python could not load. Check your connection, then reload the page."; };
   ready.catch(() => {});
 }
-async function run(src, check) {
+async function run(src, check, answers) {
   await ready;
   return new Promise(done => {
     const id = Math.random();
@@ -28,7 +28,7 @@ async function run(src, check) {
       done({ out: "", err: "Stopped after 10 seconds. Is there a loop that never ends?", ok: false, msg: "" });
     }, LIMIT);
     pending = { id, done, start };
-    worker.postMessage({ id, src, check });
+    worker.postMessage({ id, src, check, answers });
   });
 }
 function solve(key, sheet) {
@@ -42,7 +42,13 @@ function codeItem(x, i, sheet, work) {
   const box = el("div"), bar = el("div", "bar"), go = el("button", "", "Run and check"), reset = el("button", "plain", "Start again"),
     save = el("button", "plain", "Download .py"), out = el("pre", "out"), verdict = el("p", "verdict");
   verdict.hidden = true; verdict.setAttribute("role", "status"); out.textContent = "Your output appears here.";
-  bar.append(go, reset, save); work.append(box, bar, out, verdict);
+  const keys = el("textarea", "keys");
+  bar.append(go, reset, save); work.append(box);
+  if (x.input) {                     // the page has no keyboard for input(), so the answers are typed here first
+    const lab = el("label", "keyboard", "<span>Your answers, one on each line. Type them before you run.</span>");
+    keys.value = x.input; keys.rows = x.input.split("\n").length; keys.spellcheck = false; lab.append(keys); work.append(lab);
+  }
+  work.append(bar, out, verdict);
   const cm = CodeMirror(box, { value: x.start, mode: "python", indentUnit: 4, lineNumbers: true, viewportMargin: Infinity,
     extraKeys: { "Ctrl-Enter": () => go.click(), "Cmd-Enter": () => go.click(), Tab: c => c.replaceSelection("    "), Esc: c => c.getInputField().blur() } });
   cm.getInputField().setAttribute("aria-label", `Code for ${x.title}`);
@@ -50,7 +56,7 @@ function codeItem(x, i, sheet, work) {
     document.querySelectorAll(".run").forEach(b => b.disabled = true);
     out.textContent = "Running…"; verdict.hidden = true;
     try {
-      const r = await run(cm.getValue(), x.check);
+      const r = await run(cm.getValue(), x.check, x.input ? keys.value.replace(/\n+$/, "").split("\n") : []);
       out.textContent = r.out; if (r.err) out.append(Object.assign(el("span", "err"), { textContent: r.err }));
       if (!r.out && !r.err) out.textContent = "(nothing was printed)";
       verdict.className = r.ok ? "verdict ok" : "verdict"; verdict.hidden = false;
@@ -60,7 +66,7 @@ function codeItem(x, i, sheet, work) {
     document.querySelectorAll(".run").forEach(b => b.disabled = false);
   };
   go.classList.add("run");
-  reset.onclick = () => { cm.setValue(x.start); verdict.hidden = true; out.textContent = "Your output appears here."; };
+  reset.onclick = () => { cm.setValue(x.start); keys.value = x.input || ""; verdict.hidden = true; out.textContent = "Your output appears here."; };
   save.onclick = () => { const a = el("a"); a.href = URL.createObjectURL(new Blob([cm.getValue()], { type: "text/x-python" })); a.download = x.file || "practice.py"; a.click(); URL.revokeObjectURL(a.href); };
 }
 function quizItem(x, i, sheet, work) {
