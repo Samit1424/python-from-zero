@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slow down Earth: how close to the Sun can you get?</title>
+<meta name="description" content="Change Earth's speed and watch the simulation. Get as close to the Sun as you can without touching it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+#game{display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,22rem);gap:1.5rem 2.5rem;align-items:start;margin-top:1.5rem}
+canvas{display:block;width:100%;aspect-ratio:1;border:2px solid var(--line);border-radius:4px}
+.zoom{margin:1.2rem 0 0}.zoom figcaption{color:var(--soft);font-size:1rem;margin-bottom:.3rem}
+label{font-weight:600;display:block}
+#speed{width:100%;height:2.2rem;accent-color:var(--teal);margin:.3rem 0}
+#kms{font-weight:800;font-size:2.6rem;line-height:1.1;display:block;font-variant-numeric:tabular-nums}
+.fine{display:flex;gap:.6rem;margin-bottom:.8rem}.fine button{padding:.55em .8em}
+#best{font-weight:600}
+@media(max-width:760px){#game{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><a href="https://www.youtube.com/@PythonForPhysics">Physics in Python</a><span id="status"></span></nav>
+<main id="page">
+  <h1>How close to the Sun can you get?</h1>
+  <p class="intro" id="intro">Earth moves at 29.78 km/s. Choose a new speed, press Go, and watch where it ends up. Get as close to the Sun as you can without touching it.</p>
+  <div id="game">
+    <canvas id="sky" role="img" aria-label="Earth's path around the Sun, seen from above"></canvas>
+    <div>
+      <label for="speed">Earth's new speed <output id="kms" for="speed"></output></label>
+      <input type="range" id="speed" min="0" max="45" step="0.01" value="25">
+      <p id="lost"></p>
+      <div class="fine"><button class="plain" id="less" aria-label="0.01 km/s slower">0.01 slower</button><button class="plain" id="more" aria-label="0.01 km/s faster">0.01 faster</button></div>
+      <button id="go">Go</button>
+      <p class="verdict" id="verdict" role="status" hidden></p>
+      <p id="best"></p>
+      <figure class="zoom"><figcaption>Close-up: the Sun at its real size</figcaption><canvas id="near" role="img" aria-label="Close-up of the path near the Sun"></canvas></figure>
+    </div>
+  </div>
+  <p class="intro">Write your best distance in the comments of the video, and tell me what to change next. This page has only Earth and the Sun: no Moon and no other planets.</p>
+</main>
+<footer>By <a href="https://www.youtube.com/@PythonForPhysics">Physics in Python</a>. Your best distance is saved only in this browser.</footer>
+<script src="when.js"></script>
+<script src="orbit.js"></script>
+<script src="earth.js"></script>
+</body>
+</html>
