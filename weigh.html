@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weigh the Earth yourself</title>
+<meta name="description" content="Bring a big ball of lead close to a small one, measure how it moves, and work out how heavy the Earth is.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+#game{margin-top:1.5rem}
+canvas{display:block;width:100%;aspect-ratio:2/1;border:2px solid var(--line);border-radius:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2.5rem;margin:1.2rem 0 1rem}
+label{font-weight:600;display:block}
+output{font-weight:800;font-size:1.8rem;display:block;line-height:1.2;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:2.2rem;accent-color:var(--teal);margin:.2rem 0}
+#mean{font-weight:600}
+@media(max-width:640px){.row{grid-template-columns:1fr}canvas{aspect-ratio:4/5}}
+</style>
+</head>
+<body>
+<nav><a href="https://www.youtube.com/@PythonForPhysics">Physics in Python</a><span id="status"></span></nav>
+<main id="page">
+  <h1>Weigh the Earth yourself</h1>
+  <p class="intro" id="intro">A small ball of lead hangs on a thin wire. Move a big one next to it, watch it swing for an hour, and measure two things. That is all you need.</p>
+  <div id="game">
+    <canvas id="view" role="img" aria-label="The two lead balls seen from above, and a graph of how far the small one moves in an hour"></canvas>
+    <div class="row">
+      <div><label for="gap">Distance between the balls <output id="cm" for="gap"></output></label>
+        <input type="range" id="gap" min="22" max="50" step="1" value="35"></div>
+      <div><button id="start">Move the big ball in</button></div>
+    </div>
+    <div id="measure" hidden>
+      <div class="row">
+        <div><label for="rest">Where does it come to rest? <output id="mm" for="rest"></output></label>
+          <input type="range" id="rest" min="0" max="9" step="0.05" value="0.5"></div>
+        <div><label for="swing">How long is one swing, from one end to the other? <output id="min" for="swing"></output></label>
+          <input type="range" id="swing" min="4" max="12" step="0.05" value="4"></div>
+      </div>
+      <button id="weigh">Weigh the Earth</button>
+    </div>
+    <p class="verdict" id="verdict" role="status" hidden></p>
+    <p id="mean"></p>
+  </div>
+  <p class="intro">Every try gets a new wire, so you have to measure again. How close can you get to 5.97? Write it in the comments of the video. The big ball weighs 158 kg, like Henry Cavendish's in 1798. This page leaves out the air that disturbed him.</p>
+</main>
+<footer>By <a href="https://www.youtube.com/@PythonForPhysics">Physics in Python</a>. Your results are saved only in this browser.</footer>
+<script src="when.js"></script>
+<script src="weigh.js"></script>
+</body>
+</html>

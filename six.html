@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is the slowest six you can hit?</title>
+<meta name="description" content="Choose the angle and the speed, hit the ball, and watch it fly in 3D. Find the slowest hit that is still a six.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+#game{margin-top:1.5rem}
+#ground{position:relative}
+canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:4px;background:#dcecf5}
+#far{position:absolute;left:1rem;top:1rem;background:#fff;border-radius:4px;padding:.15em .5em;font-weight:800;font-size:clamp(1.4rem,4vw,2.4rem);font-variant-numeric:tabular-nums}
+#controls{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2.5rem;margin:1.2rem 0 1rem}
+label{font-weight:600;display:block}
+output{font-weight:800;font-size:1.8rem;display:block;line-height:1.2;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:2.2rem;accent-color:var(--teal);margin:.2rem 0}
+.fine{display:flex;gap:.6rem}.fine button{padding:.55em .8em}
+#best{font-weight:600}
+@media(max-width:640px){#controls{grid-template-columns:1fr}canvas{aspect-ratio:4/5}}
+</style>
+</head>
+<body>
+<nav><a href="https://www.youtube.com/@PythonForPhysics">Physics in Python</a><span id="status"></span></nav>
+<main id="page">
+  <h1>What is the slowest six you can hit?</h1>
+  <p class="intro" id="intro">The rope is 73.8 m from the bat. Choose an angle and a speed, then hit the ball. Find the slowest hit that is still a six.</p>
+  <div id="game">
+    <div id="ground"><canvas id="view" role="img" aria-label="A cricket ground in 3D, seen from behind the batter"></canvas><div id="far" hidden></div></div>
+    <div id="controls">
+      <div><label for="angle">Angle <output id="deg" for="angle"></output></label>
+        <input type="range" id="angle" min="10" max="80" step="1" value="30">
+        <div class="fine"><button class="plain" data-for="angle" data-by="-1">1° lower</button><button class="plain" data-for="angle" data-by="1">1° higher</button></div></div>
+      <div><label for="speed">Speed off the bat <output id="kmh" for="speed"></output></label>
+        <input type="range" id="speed" min="90" max="150" step="0.1" value="124.2">
+        <div class="fine"><button class="plain" data-for="speed" data-by="-0.1">0.1 slower</button><button class="plain" data-for="speed" data-by="0.1">0.1 faster</button></div></div>
+    </div>
+    <button id="hit">Hit the ball</button>
+    <p class="verdict" id="verdict" role="status" hidden></p>
+    <p id="best"></p>
+  </div>
+  <p class="intro">Write your slowest six in the comments of the video, and tell me which sport to do next. The ball feels gravity and air, but no spin and no wind. It is drawn bigger than it is, so you can see it.</p>
+</main>
+<footer>By <a href="https://www.youtube.com/@PythonForPhysics">Physics in Python</a>. Your best hit is saved only in this browser.</footer>
+<script src="when.js"></script>
+<script src="six.js"></script>
+</body>
+</html>
