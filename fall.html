@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fall through a planet</title>
+<meta name="description" content="Pick a planet, dig a hole straight through it and jump. Can you make a trip that takes exactly one hour?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+#game{margin-top:1.5rem}
+canvas{display:block;width:100%;aspect-ratio:2/1;border:2px solid var(--line);border-radius:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2.5rem;margin:1.2rem 0 1rem}
+.pick{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 0}
+label{font-weight:600;display:block}
+output{font-weight:800;font-size:1.8rem;display:block;line-height:1.2;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:2.2rem;accent-color:var(--teal);margin:.2rem 0}
+input[type=checkbox]{width:1.3rem;height:1.3rem;accent-color:var(--teal);vertical-align:-.2rem;margin-right:.5rem}
+#best{font-weight:600}
+@media(max-width:640px){.row{grid-template-columns:1fr}canvas{aspect-ratio:4/5}}
+</style>
+</head>
+<body>
+<nav><a href="https://www.youtube.com/@PythonForPhysics">Physics in Python</a><span id="status"></span></nav>
+<main id="page">
+  <h1>Fall through a planet</h1>
+  <p class="intro" id="intro">Dig a hole straight through the middle, and jump. Can you make a trip to the other side that takes exactly one hour?</p>
+  <div id="game">
+    <canvas id="view" role="img" aria-label="A planet cut open, with a hole through the middle and a dot falling through it"></canvas>
+    <div class="pick" role="group" aria-label="Start from a real planet">
+      <button data-r="6371" data-d="5.5">Earth</button><button data-r="1737" data-d="3.3">Moon</button><button data-r="3390" data-d="3.9">Mars</button><button data-r="58232" data-d="0.7">Saturn</button>
+    </div>
+    <div class="row">
+      <div><label for="size">Distance to the middle <output id="km" for="size"></output></label>
+        <input type="range" id="size" min="500" max="70000" step="1"></div>
+      <div><label for="heavy">How heavy is it, compared to water? <output id="times" for="heavy"></output></label>
+        <input type="range" id="heavy" min="0.5" max="9" step="0.05"></div>
+    </div>
+    <p><label><input type="checkbox" id="air">Put air in the hole</label></p>
+    <button id="jump">Jump</button>
+    <p class="verdict" id="verdict" role="status" hidden></p>
+    <p id="best"></p>
+  </div>
+  <p class="intro">These planets are made of the same stuff everywhere, like the Earth in the old book, so the Earth takes 42 minutes here and not 38. The air is as thin as the air around you, all the way down.</p>
+</main>
+<footer>By <a href="https://www.youtube.com/@PythonForPhysics">Physics in Python</a>. Your results are saved only in this browser.</footer>
+<script src="when.js"></script>
+<script src="fall.js"></script>
+</body>
+</html>
