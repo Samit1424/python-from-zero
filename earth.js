@@ -1,4 +1,4 @@
-const live = "2026-12-29T15:30:00Z";                  // 9 PM in India, when the video goes public
+const live = "2026-12-28T15:30:00Z";                  // 9 PM in India, when the video goes public
 const $ = id => document.getElementById(id);
 const [teal, amber, line, red] = ["--teal", "--amber", "--line", "--red"].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
 const km = d => `${Math.round(d).toLocaleString("en-US")} km`;
