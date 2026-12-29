@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bend a free kick</title>
+<meta name="description" content="Pick your aim, speed and spin. Can you bend a free kick around the wall and score from 30 metres?">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+#game{margin-top:1.5rem}
+canvas{display:block;width:100%;aspect-ratio:16/11;border:2px solid var(--line);border-radius:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2.5rem;margin:1.2rem 0 1rem}
+.pick{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 0}
+label{font-weight:600;display:block}
+output{font-weight:800;font-size:1.8rem;display:block;line-height:1.2;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:2.2rem;accent-color:var(--teal);margin:.2rem 0}
+input[type=checkbox]{width:1.3rem;height:1.3rem;accent-color:var(--teal);vertical-align:-.2rem;margin-right:.5rem}
+#best{font-weight:600}
+@media(max-width:640px){.row{grid-template-columns:1fr}canvas{aspect-ratio:4/5}}
+</style>
+</head>
+<body>
+<nav><a href="https://www.youtube.com/@PythonForPhysics">Physics in Python</a><span id="status"></span></nav>
+<main id="page">
+  <h1>Bend a free kick</h1>
+  <p class="intro" id="intro">Pick your aim, your speed and your spin. Can you bend the ball around the wall and score from 30 metres?</p>
+  <div id="game">
+    <canvas id="view" role="img" aria-label="A football pitch from above and from the side, with a ball, a wall of five players and a goal"></canvas>
+    <div class="pick" role="group" aria-label="Where do you kick?">
+      <button data-s="22,0,27,14,0,1.2">22 metres</button><button data-s="30,0,27,14,0,1.2">30 metres</button><button data-s="22,-6.6,27,14,10,0.96">Mexico City</button><button data-s="22,-6.6,27,14,10,0">Moon</button>
+    </div>
+    <div class="row">
+      <div><label for="aim">Aim <output id="oaim" for="aim"></output></label><input type="range" id="aim" min="-14" max="14" step="0.1"></div>
+      <div><label for="spin">Spin <output id="ospin" for="spin"></output></label><input type="range" id="spin" min="-10" max="10" step="0.5"></div>
+      <div><label for="speed">Speed <output id="ospeed" for="speed"></output></label><input type="range" id="speed" min="15" max="38" step="0.5"></div>
+      <div><label for="up">How high <output id="oup" for="up"></output></label><input type="range" id="up" min="3" max="35" step="0.5"></div>
+    </div>
+    <p><label><input type="checkbox" id="wall" checked>Wall</label></p>
+    <button id="kick">Kick</button>
+    <p class="verdict" id="verdict" role="status" hidden></p>
+    <p id="best"></p>
+  </div>
+  <p class="intro">Same forces as in the video: gravity, drag and the push from the spin. Here, twice the spin gives twice the push. That works for these spins, but a real ball is a bit more complicated. There is no goalkeeper.</p>
+</main>
+<footer>By <a href="https://www.youtube.com/@PythonForPhysics">Physics in Python</a>. Your results are saved only in this browser.</footer>
+<script src="when.js"></script>
+<script src="kick.js"></script>
+</body>
+</html>
